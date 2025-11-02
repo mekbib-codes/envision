@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Upload Image | Envision{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white shadow-md rounded-lg p-6">
+    <h2 class="text-xl font-semibold text-blue-700 mb-4">Upload an Image</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            {{ form.image.label_tag }}
+            {{ form.image }}
+            {% if form.image.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ form.image.errors }}</p>
+            {% endif %}
+        </div>
+
+        <button type="submit" 
+                class="w-full bg-blue-700 text-white py-2 px-4 rounded-lg hover:bg-blue-800 focus:outline-none">
+            Upload
+        </button>
+    </form>
+</div>
+{% endblock %}
