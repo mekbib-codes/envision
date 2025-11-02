@@ -1,7 +1,7 @@
 from django.db import models
 
 class UploadedImage(models.Model):
-    image = models.ImageField(upload_to='uploads/')
+    image = models.ImageField(upload_to='media/uploads/')
     caption = models.TextField(blank=True, null=True)
     identified_issues = models.JSONField(blank=True, null=True)
     enhanced_image = models.ImageField(upload_to='enhanced/', blank=True, null=True)
